@@ -1,69 +1,101 @@
-import Image from "next/image";
+import fs from "fs";
+import path from "path";
+import Papa from "papaparse";
+import RestaurantList from "./restaurant-list";
+
+type Restaurant = {
+  name: string;
+  rating: string;
+  location: string;
+  type: string;
+  median_entree_price_usd: string;
+  notes: string;
+};
 
 export default function Home() {
+  const csvPath = path.join(process.cwd(), "data", "restaurants.csv");
+  const csv = fs.readFileSync(csvPath, "utf8");
+
+  const restaurants = Papa.parse<Restaurant>(csv, {
+    header: true,
+    skipEmptyLines: true,
+  }).data.filter((restaurant) => restaurant.name);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-[#ecebf3] text-[#342a21]">
+      <header className="border-b border-[#342a21]/10 bg-[#ecebf3]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
+          <a href="#" className="leading-tight">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#71816d]">
+              Tampa Bay
+            </p>
+            <h1 className="text-xl font-black tracking-tight sm:text-2xl">
+              FOOD SCOUTING
+            </h1>
+          </a>
+
+          <a
+            href="#directory"
+            className="rounded-full bg-[#71816d] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#596a55]"
+          >
+            Explore spots
+          </a>
+        </div>
+      </header>
+
+      {/* Simple green welcome banner */}
+      <section className="bg-[#71816d]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-10 sm:px-8 sm:py-14">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/80">
+            Your local guide to eating around Tampa Bay
+          </p>
+
+          <p className="text-sm font-semibold text-white/80">
+            {restaurants.length} restaurants and counting
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Restaurant directory */}
+      <section id="directory" className="bg-white">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#71816d]">
+              Find your next favorite
+            </p>
+
+            <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+              The restaurant directory
+            </h2>
+
+            <p className="mt-4 max-w-2xl leading-7 text-[#342a21]/65">
+              Browse the spots, check out their rating tiers, and find
+              something worth eating. Search and filter the directory to find
+              exactly what you're looking for.
+            </p>
+          </div>
+
+          <RestaurantList restaurants={restaurants} />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="bg-[#342a21] text-[#ecebf3]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div>
+            <p className="text-sm font-black tracking-wider">
+              TAMPA BAY FOOD SCOUTING
+            </p>
+
+            <p className="mt-1 text-xs text-[#ecebf3]/60">
+              A growing guide to eating around Tampa Bay.
+            </p>
+          </div>
+
+          <p className="text-xs text-[#ecebf3]/60">
+            Good food is worth finding.
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }

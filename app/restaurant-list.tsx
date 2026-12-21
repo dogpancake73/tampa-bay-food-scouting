@@ -132,11 +132,11 @@ export default function RestaurantList({
             className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm"
           >
             <option value="">Any rating</option>
-            <option value="5">5 stars</option>
-            <option value="4">4 stars and up</option>
-            <option value="3">3 stars and up</option>
-            <option value="2">2 stars and up</option>
-            <option value="1">1 star and up</option>
+            <option value="5">5 points</option>
+            <option value="4">4 points and up</option>
+            <option value="3">3 points and up</option>
+            <option value="2">2 points and up</option>
+            <option value="1">1 point and up</option>
           </select>
 
           <input

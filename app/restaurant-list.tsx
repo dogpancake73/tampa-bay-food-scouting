@@ -27,6 +27,7 @@ export default function RestaurantList({
   const [selectedLocation, setSelectedLocation] = useState("");
   const [minimumRating, setMinimumRating] = useState("");
   const [maximumPrice, setMaximumPrice] = useState("");
+  const [ratingSort, setRatingSort] = useState("descending");
 
   const types = Array.from(
     new Set(restaurants.map((restaurant) => restaurant.type).filter((value) => value.trim() !== ""))
@@ -70,7 +71,9 @@ export default function RestaurantList({
     })
     .sort((a, b) => {
       const ratingDifference =
-        numericValue(b.rating) - numericValue(a.rating);
+        ratingSort === "descending"
+          ? numericValue(b.rating) - numericValue(a.rating)
+          : numericValue(a.rating) - numericValue(b.rating);
 
       if (ratingDifference !== 0) return ratingDifference;
 
@@ -96,7 +99,7 @@ export default function RestaurantList({
           className="w-full rounded-xl border border-stone-300 bg-white px-5 py-4 text-base shadow-sm outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-100"
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <select
             value={selectedType}
             onChange={(event) => setSelectedType(event.target.value)}
@@ -144,6 +147,15 @@ export default function RestaurantList({
             onChange={(event) => setMaximumPrice(event.target.value)}
             className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm"
           />
+
+          <select
+            value={ratingSort}
+            onChange={(event) => setRatingSort(event.target.value)}
+            className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm"
+          >
+            <option value="descending">Highest to lowest rating</option>
+            <option value="ascending">Lowest to highest rating</option>
+          </select>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">

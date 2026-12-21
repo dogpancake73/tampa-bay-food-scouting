@@ -159,24 +159,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-      <footer className="bg-[#342a21] text-[#ecebf3]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div>
-            <p className="text-sm font-black tracking-wider">
-              TAMPA BAY FOOD SCOUTING
-            </p>
-
-            <p className="mt-1 text-xs text-[#ecebf3]/60">
-              A growing guide to eating around Tampa Bay.
-            </p>
-          </div>
-
-          <p className="text-xs text-[#ecebf3]/60">
-            Good food is worth finding.
-          </p>
-        </div>
-      </footer>
     </main>
   );
 }
